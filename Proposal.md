@@ -54,10 +54,10 @@ De focus van het project zal liggen op de functionaliteit van de geïmplementeer
 - Het genereren van specifieke rekenproblemen die de hypothese kunnen bevestigen of verwerpen.
 
 ####Decomposing the problem####
-######A prototype######
+######Een prototype######
 ![](https://github.com/michielpauw/tutor-tool/blob/master/doc/prototypeRekenBijles.jpg)
 
-####Te implementeren####
+######Te implementeren######
 - Basis MainActivity waar de gebruiker kan kiezen welke wiskunde behandeld wordt. Aanvankelijk alleen rekenen, later uitbreidbaar naar onderwerpen voor de middelbare school
 - Basis Activity waar de gebruiker een probleem te zien krijgt en waar hij een antwoord kan geven.
 - Class GenerateProblems om rekenproblemen te genereren, inclusief juiste antwoorden. Deze Class zal ook in staat zijn om met input vanuit Diagnose specifieke rekenproblemen te creëren.
