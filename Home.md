@@ -1,0 +1,60 @@
+tutor-tool
+==========
+##Proposal Programmeerproject##
+
+####Algemene informatie####
+- Naam: Michiel Pauw
+- Studentnummer: 5789397
+- Vak: Programmeerproject (Minor Programmeren)
+- Naam applicatie: Rekenbijles
+- Platform: Android
+- IDE: Eclipse with Android Development Tools plugin
+- Doel: helpen inzichtelijk te maken wat een leerling fout doet bij rekenopdrachten.
+- Gemaakt voor: basisschoolleerlingen
+
+####Opmerking####
+Aangezien deze applicatie primair gericht is op Nederlandse basisschoolleerlingen heb ik besloten de volledige README in het Nederlands te schrijven. De code zal in het Engels geschreven worden, maar de taal in de applicatie zal Nederlands zijn (al zal er niet heel veel tekst in voorkomen).
+
+####Samenvatting####
+Het doel van deze applicatie is diagnosticeren van denkfouten bij leerlingen die problemen hebben met rekenen. De applicatie zal rekenproblemen genereren die een leerling moet beantwoorden. Deze antwoorden zullen geanalyseerd worden om te achterhalen in welke stappen van het rekenproces mogelijkerwijs fouten worden gemaakt. De hypothese die hieruit voort komt zal getest worden met nieuwe, specifieke vragen.
+
+####Omschrijving van het probleem####
+Rekenen en wiskunde zijn vakken waar menig leerling problemen mee heeft. Bij algebra en calculus zijn veel problemen te wijten aan de abstractie van de stof. Echter, bij rekenen gaat het vaak fout bij het volgen van stappen die een leerling moet zetten om een probleem op te lossen. Volgens een methode die geleerd wordt op de basisschool (rechts naar links) moet de leerling de volgende stappen volgen:
+- Neem de twee getallen.
+- Zet de getallen boven elkaar, naar rechts uitgelijnd.
+- Tel de getallen in de meest rechter kolom (indien relevant) bij elkaar op (voor nu ga ik er vanuit dat optellen van eenheden goed gaat, ook niet per se vanzelfsprekend).
+- Is het resultaat bij de vorige stap groter of gelijk aan tien, schrijf dan alleen de eenheid (het meest rechter getal) op. Schrijf het tiental boven de kolom links van de eenheden.
+- Tel de tientallen bij elkaar op en beschouw ze hierbij als eenheden. Tel hierbij ook het getal op dat in de vorige stap boven deze kolom is geschreven.
+- Mocht dit resultaat groter dan tien zijn, schrijf dan alleen de eenheid op, schrijf het tiental boven de kolom hier links van.
+- Ga zo door tot alle kolommen behandeld zijn.
+
+Deze (waarschijnlijk onvolledige) methode van optellen geeft al een idee dat er veel momenten zijn waarop een leerling een fout kan maken. Het volgende voorbeeld komt uit een artikel van Brown (Diagnostic Models for Procedural Bugs in Basic Mathematical Skills, Cognitive Science, Volume 2, Issue 2, pages 155–192, April 1978). Mocht een leerling bij 17 + 5 als antwoord 13 invullen, dan is er ergens waarschijnlijk iets fout gegaan. Nu kun je hopen dat de leerling na verloop van tijd (na vele malen gehoord te hebben dat zijn antwoord fout is) zelf erachter komt waar zijn denkfout zit. Dit is echter niet aan te nemen. Als de leerling vervolgens bij 18 + 6 het antwoord 15 invult en ook 43 + 79 = 23 geeft, dan kan een vermoeden ontstaan over de denkfout: de leerling telt het getal dat gedragen wordt op bij de kolom waarin hij net gewerkt heeft. Nu zou de leraar de conclusie trekken dat hij de denkfout heeft gevonden. Echter, er zijn heel veel mogelijke denkfouten te maken bij optellen. Dit blijkt als de leerling bij 21 + 39 het antwoord 15 geeft. De vorige theorie was kennelijk onjuist (of de leerling maakt meerdere fouten). Wat nu mogelijk lijkt: de leerling telde alle losse getallen op, zonder daarbij de kolommen in acht te nemen. Om dit te bevestigen zullen er nog meer specifieke problemen voorgeschoteld moeten worden en zo krijgt de leraar een steeds beter idee van de achterliggende denkfout. Deze manier van testen of een leerling een bepaalde denkfout maakt is nuttig, omdat je de leerling veel specifieker kan begeleiden met het verhelpen van een rekenprobleem.
+
+Er zijn echter grote problemen met de implementatie van deze methode. Het aantal mogelijke fouten dat gemaakt kan worden bij het gehele proces van optellen is enorm. Daarom is het bijhouden van een lijst met bugs (en de antwoorden die door deze bugs gegenereerd zouden worden) niet efficiënt. Dit kan misschien werken voor alleen optellen, maar zodra iemand in een som moet optellen en vermenigvuldigen, wordt het praktisch onmogelijk om alle foute antwoorden bij te houden. Daarom is er een systeem nodig dat veel meer focust op de mogelijke fouten die gemaakt worden in de losse stappen van het algoritme dat gevolgd wordt bij optellen.
+
+####Doel van het project####
+Het doel van het project is om een prototype Android applicatie te maken die een diagnose kan doen van waar een basisschoolleerling fouten maakt bij het rekenen. Aanvankelijk zal de applicatie in staat zijn om rekenproblemen op basisschoolniveau te genereren in verschillende categoriën (optellen en aftrekken om mee te beginnen, delen, vermenigvuldigen, combinaties van deze manipulaties in een later stadium) en van verschillende moeilijkheidsgraden. De gebruiker krijgt dan de mogelijkheid om een antwoord te geven op deze vragen.
+
+Als het voorgaande goed functioneert zal de applicatie uitgebreid worden met een dieper analysesysteem. Aan de hand van een aantal (tien) vragen zal de applicatie een idee krijgen waar de leerling moeite mee heeft. Het zal dit doen aan de hand van "Cognitive Diagnosis with a norm model", zoals beschreven in Model-based cognitive diagnosis van John Self (User Modeling and User-Adapted Interaction 3: 89-106, 1993). In de .doc folder staat een diagram van Technical Diagnosis: een systeem om erachter te komen waarom, bijvoorbeeld, een electrisch circuit niet goed functioneert. Het idee hierachter is dat je alleen de onderdelen vervangt die niet goed lijken te werken, om vervolgens opnieuw te testen of het systeem goed werkt. Self bedacht dat dit diagram mogelijkerwijs ook op leerlingen toegepast zou kunnen worden. In het diagram dient dan het 'device' vervangen te worden door de 'leerling'. De 'input' en 'output' worden respectievelijk 'vragen' en 'antwoorden'. De 'blueprint' wordt een 'norm model'. En tot slot zal er bij een leerling geen eenduidige betekenis kunnen worden gegeven aan 'repair'. Hier kom ik ook later op terug.
+
+Het norm model is feitelijk het algoritme dat de leerling geacht wordt te doorlopen om tot een goed antwoord te komen. Dit algoritme is in het geval van rekenen meestal niet eenduidig, maar dat is geen (groot) probleem. Als we dit norm model implementeren als de juiste methode (het Component Connection Model (CCM)), hoeven we niet meer alle mogelijke denkfouten die kunnen optreden bij optellen of aftrekken in een keer te beschouwen. Nu is het mogelijk om te vragen: de leerling heeft op die vraag X als (fout) antwoord te geven. Is dat mogelijkerwijs te verklaren door een fout in die denkstap? Als dat het geval is, dan zal die stap opgenomen worden in een verzameling van mogelijke denkfouten. Nadat alle vragen beantwoord zijn, zal de applicatie inventariseren welke denkstap het vaakst mogelijkerwijs fout is gegaan. Hierna zullen vragen gesteld worden aan de leerling waarin deze denkfout zich zou manifesteren ('probe point' in het diagram). Mocht de leerling het op vergelijkbare wijze fout doen, dan is er een grote kans dat de hypothese juist was. Zo niet, dan zal de applicatie hetzelfde doen met stappen die minder vaak tot de mogelijke denkfouten behoorden.
+
+Een belangrijk punt om hierbij in gedachte te houden, is het feit dat er bij leerlingen nooit sprake zal zijn van absolute zekerheid dat een bepaalde denkfout verantwoordelijk is voor een fout antwoord. Een leerling kan immers 'per ongeluk' iets fout, of juist goed doen. Daarom zal alleen "naar waarschijnlijkheid" een denkfout aan te wijzen zijn.
+
+Als uiteindelijk een denkfout met grote waarschijnlijkheid verantwoordelijk blijkt voor foute antwoorden komt de repair stap. Dit zal niet de prioriteit worden tijdens dit project, aangezien de focus op de diagnose ligt. Niettemin zal de applicatie aangeven bij welke stap er waarschijnlijk iets fout gaat. Het overbrengen van deze kennis en het corrigeren van deze fout is iets waarbij je tegen didactische uitdagingen aan loopt.
+
+De focus van het project zal liggen op de functionaliteit van de geïmplementeerde algoritmes. Het uiterlijk van de applicatie is voor dit project van ondergeschikt belang, al zal de applicatie wel gebruiksvriendelijk zijn. De taal van de applicatie is Nederlands.
+
+####MVP####
+- Een applicatie die in staat is om specifieke rekenproblemen te genereren met verschillende moeilijkheidsgraden, waarop de gebruiker antwoord kan geven. Het programma controleert of het antwoord juist is.
+- Het implementeren van een gedetaileerd Norm Model van optellen en aftrekken.
+- Een algoritme dat in staat is om aan de hand van foute antwoorden te analyseren waar mogelijkerwijs (basis) denkfouten worden gemaakt door de gebruiker. Aan de hand hiervan zullen mogelijke diagnosen opgesteld worden in de vorm van verzamelingen van onderdelen die mogelijkerwijs niet goed werken. Dit algoritme zal nog niet elke denkfout herkennen.
+- Het genereren van specifieke rekenproblemen die de hypothese kunnen bevestigen of verwerpen.
+
+####Te implementeren####
+- Basis MainActivity waar de gebruiker kan kiezen welke wiskunde behandeld wordt. Aanvankelijk alleen rekenen, later uitbreidbaar naar onderwerpen voor de middelbare school
+- Basis Activity waar de gebruiker een probleem te zien krijgt en waar hij een antwoord kan geven.
+- Class GenerateProblems om rekenproblemen te genereren, inclusief juiste antwoorden. Deze Class zal ook in staat zijn om met input vanuit Diagnose specifieke rekenproblemen te creëren.
+- Class ComponentConnectionModel waar algoritmes voor optellen en aftrekken uitgewerkt zijn, inclusief de mogelijkheid om bepaalde stappen "defect" te maken.
+- Class Diagnose waarin antwoorden van de leerling geanalyseerd worden aan de hand van het ComponentConnectionModel.
+- FoundItActivity waarin een bug, indien gevonden, gedeeld wordt met de gebruiker.
