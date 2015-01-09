@@ -10,7 +10,7 @@ Rekenbijles
 - HypotheseActivity - hier zal de gebruiker informatie krijgen over de huidige hypothese. Een gebruiker kan meer informatie krijgen door op mogelijke fouten te drukken. Ook zal er een simpele grafiek te zien zijn met de waarschijnlijkheid van elke fout.
 
 ######Eigen Classes######
-* UICreator - een class die de volledige UI van een aantal activities genereert.
+- UICreator - een class die de volledige UI van een aantal activities genereert.
     -void setDisplayMetrics()
     -int getBlockAmount()
     -int getDisplayWidth()
