@@ -19,11 +19,19 @@ Rekenbijles
 
 ######Eigen Classes######
 - UICreator - een class die de volledige UI van een aantal activities genereert.
+    - void setDisplayMetrics()
+    - int getBlockAmount()
+    - int getDisplayWidth()
+    - int getDisplayHeight()
+    - void setDisplayMetrics()
+    - int getBlockAmount()
+    - int getDisplayWidth()
+    - int getDisplayHeight()
+- AnalyzeAnswers - een class die de antwoorden uit RekenActivity analyseert.
     -void setDisplayMetrics()
     -int getBlockAmount()
     -int getDisplayWidth()
     -int getDisplayHeight()
-- AnalyzeAnswers - een class die de antwoorden uit RekenActivity analyseert.
 - GenerateProblems - een class die problemen genereert met een bepaalde bewerking. Na de eerste iteratie van de app zal deze problemen genereren om een hypothese te testen.
 
 ######Built-in Classes######
@@ -46,7 +54,12 @@ Dit zijn de classes die ik gebruik in de applicatie.
 - Menu
 - MenuItem
 - View
-
+- Random
+- ListActivity
+- AdapterView
+- ListView
+- Paint
+- Canvas
 
 ####Mockup sketch####
 ![](https://github.com/michielpauw/tutor-tool/blob/master/doc/mockup.png)
