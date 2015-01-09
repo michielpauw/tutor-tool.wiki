@@ -20,13 +20,17 @@ Rekenbijles
 ######Eigen Classes######
 - UICreator - een class die de volledige UI van een aantal activities genereert.
     - void setDisplayMetrics()
-    - int getBlockAmount()
+    - int getBlockAmount() - geeft het aantal losse nummers waaruit het langste getal bestaat
     - int getDisplayWidth()
     - int getDisplayHeight()
-    - void setDisplayMetrics()
-    - int getBlockAmount()
-    - int getDisplayWidth()
-    - int getDisplayHeight()
+    - void createProblemLayout() - creëert een RelativeLayout waar het probleem weergegeven wordt
+    - void createTextView(int amount, int first, int second) - creëert een TextView waar het probleem weergegeven wordt
+    - TextView createAnswerView(int amount, int position) - creëert een TextView dat aangepast wordt als er een antwoord ingevoerd wordt
+    - void addAnswerCircles(int amount) - creëert 
+    - Button addNumberButton(int number)
+    - Button createButton(String string, int x, int y, int width, int height)
+    - int blockAmount(int first, int second, int manipulation)
+    - int[] numberBreaker(int number)
 - AnalyzeAnswers - een class die de antwoorden uit RekenActivity analyseert.
     -void setDisplayMetrics()
     -int getBlockAmount()
