@@ -2,6 +2,14 @@ Rekenbijles
 ============
 
 ##Framing the problem##
+
+####Minimum Viable Product####
+- Een applicatie die in staat is om specifieke rekenproblemen te genereren met verschillende moeilijkheidsgraden, waarop de gebruiker antwoord kan geven. Het programma controleert of het antwoord juist is.
+- Het implementeren van een gedetailleerd Norm Model van optellen en aftrekken.
+- Een algoritme dat in staat is om aan de hand van foute antwoorden te analyseren waar mogelijkerwijs (basis) denkfouten worden gemaakt door de gebruiker. Aan de hand hiervan zullen mogelijke diagnosen opgesteld worden in de vorm van verzamelingen van onderdelen die mogelijkerwijs niet goed werken. Dit algoritme zal nog niet elke denkfout herkennen.
+- Een Activity waarin getoond wordt wat de leerling met welke waarschijnlijkheid fout doet. Hier kan ook gezien worden uit welke antwoorden op welke vragen deze analyse voortkomt.
+- Het genereren van specifieke rekenproblemen die de hypothese kunnen bevestigen of verwerpen.
+
 ####Classes####
 
 ######Activities######
@@ -15,8 +23,29 @@ Rekenbijles
     -int getBlockAmount()
     -int getDisplayWidth()
     -int getDisplayHeight()
+- AnalyzeAnswers - een class die de antwoorden uit RekenActivity analyseert.
+- GenerateProblems - een class die problemen genereert met een bepaalde bewerking. Na de eerste iteratie van de app zal deze problemen genereren om een hypothese te testen.
 
-
+######Built-in Classes######
+Dit zijn de classes die ik gebruik in de applicatie.
+- Activity
+- Context
+- Color
+- Typeface
+- RootElement
+- DisplayMetrics
+- Gravity
+- ArrayAdapter
+- Button
+- ImageView
+- RelativeLayout
+- TextView
+- ActionBarActivity
+- Intent
+- Bundle
+- Menu
+- MenuItem
+- View
 
 
 ####Mockup sketch####
