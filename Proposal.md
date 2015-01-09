@@ -13,7 +13,7 @@ tutor-tool
 - Gemaakt voor: basisschoolleerlingen
 
 ####Opmerking####
-Aangezien deze applicatie primair gericht is op Nederlandse basisschoolleerlingen heb ik besloten de volledige README in het Nederlands te schrijven. De code zal in het Engels geschreven worden, maar de taal in de applicatie zal Nederlands zijn (al zal er niet heel veel tekst in voorkomen).
+Aangezien deze applicatie primair gericht is op Nederlandse basisschoolleerlingen heb ik besloten de volledige Wiki in het Nederlands te schrijven. De code zal in het Engels geschreven worden, maar de taal in de applicatie zal Nederlands zijn (al zal er niet heel veel tekst in voorkomen).
 
 ####Samenvatting####
 Het doel van deze applicatie is diagnosticeren van denkfouten bij leerlingen die problemen hebben met rekenen. De applicatie zal rekenproblemen genereren die een leerling moet beantwoorden. Deze antwoorden zullen geanalyseerd worden om te achterhalen in welke stappen van het rekenproces mogelijkerwijs fouten worden gemaakt. De hypothese die hieruit voort komt zal getest worden met nieuwe, specifieke vragen.
