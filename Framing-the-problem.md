@@ -11,10 +11,10 @@ Rekenbijles
 
 ######Eigen Classes######
 - UICreator - een class die de volledige UI van een aantal activities genereert.
-* * -void setDisplayMetrics()
-* * -int getBlockAmount()
-* * -int getDisplayWidth()
-* * -int getDisplayHeight()
+  *void setDisplayMetrics()
+  *int getBlockAmount()
+  *int getDisplayWidth()
+  *int getDisplayHeight()
 
 
 
