@@ -26,16 +26,12 @@ Rekenbijles
     - void createProblemLayout() - creëert een RelativeLayout waar het probleem weergegeven wordt
     - void createTextView(int amount, int first, int second) - creëert een TextView waar het probleem weergegeven wordt
     - TextView createAnswerView(int amount, int position) - creëert een TextView dat aangepast wordt als er een antwoord ingevoerd wordt
-    - void addAnswerCircles(int amount) - creëert 
-    - Button addNumberButton(int number)
-    - Button createButton(String string, int x, int y, int width, int height)
-    - int blockAmount(int first, int second, int manipulation)
-    - int[] numberBreaker(int number)
+    - void addAnswerCircles(int amount) - creëert de cirkels die als achtergrond dienen voor de antwoordvakken. Normale cirkelvormige tekstvlakken zijn niet goed in te delen
+    - Button addNumberButton(int number) - deze method creëert de knoppen voor alle nummers onderaan in het scherm.
+    - Button createButton(String string, int x, int y, int width, int height) - creëert een knop met tekst op een bepaalde positie
+    - int blockAmount(int first, int second, int manipulation) - bepaalt de grootste hoeveelheid tekstvlakken die naast elkaar moeten, waar de uitlijning rekening mee kan houden
+    - int[] numberBreaker(int number) - geeft een array met alle losse nummers van een getal
 - AnalyzeAnswers - een class die de antwoorden uit RekenActivity analyseert.
-    -void setDisplayMetrics()
-    -int getBlockAmount()
-    -int getDisplayWidth()
-    -int getDisplayHeight()
 - GenerateProblems - een class die problemen genereert met een bepaalde bewerking. Na de eerste iteratie van de app zal deze problemen genereren om een hypothese te testen.
 
 ######Built-in Classes######
