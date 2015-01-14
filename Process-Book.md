@@ -8,3 +8,4 @@ Tuesday January 13th:
 
 Wednesday January 14th:
 - Today I will continue to implement the method described on Tuesday. This will involve a lot of book keeping, and it will take quite some time to make it work properly.
+- Change of plans: I will calculate for each combination of faulty gates (the power set of all gates) whether a certain bug can be explained by that specific combination of bugs.
