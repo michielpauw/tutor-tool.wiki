@@ -15,3 +15,4 @@ Thursday January 15th:
 - I decided to split the borrower and zeroer gates, so they return only a single int.
 - To do: make the comparer react to buggy input (if comparer buggy and input buggy: output can be non buggy, if just one of them buggy: output will be buggy).
 - To do: what to do with zeroes (if we want to make them negative...).
+- It is easy to see whether a specific exercise 'should have been done incorrectly' if you suspect a specific bug: just throw it through the analyser with that specific bug activated.
