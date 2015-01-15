@@ -9,3 +9,9 @@ Tuesday January 13th:
 Wednesday January 14th:
 - Today I will continue to implement the method described on Tuesday. This will involve a lot of book keeping, and it will take quite some time to make it work properly.
 - Change of plans: I will calculate for each combination of faulty gates (the power set of all gates) whether a certain bug can be explained by that specific combination of bugs.
+
+Thursday January 15th:
+- I assume that gates returning boolean values will still return boolean values if buggy. Gates returning int values will return the same int but negative if buggy. I will keep in mind that buggy input into a buggy gate, may return a non-buggy value.
+- I decided to split the borrower and zeroer gates, so they return only a single int.
+- To do: make the comparer react to buggy input (if comparer buggy and input buggy: output can be non buggy, if just one of them buggy: output will be buggy).
+- To do: what to do with zeroes (if we want to make them negative...).
