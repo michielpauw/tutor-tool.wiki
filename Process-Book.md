@@ -4,6 +4,7 @@ Monday January 12th:
 - Still deciding on how I will implement the finding bugs/diagnosis algorithm.
 
 Tuesday January 13th:
+#### NOT VERY INTERESTING ANYMORE ####
 - Today I've done a lot of thinking: how can I properly implement the diagnosis algorithm. Hopefully I found a decent solution, after multiple hours of thinking. I will work backwards in the original subtraction algorithm. I will add the gate which gives wrong output to the 'possible bug list'. After that I will assume it works correctly and assume it received faulty input to start with. I determine what this faulty input can be, and check whether the gate preceding the final one might be responsible for this output. If so, I will also add this to the 'possible bug list', and continue by assuming this gate actually works correctly, and so forth, until I reach the beginning gate. Then I will go forward in the algorithm and see whether gates that are in the 'possible bug list' should not be there, because they also have output which is responsible for a correct output elsewhere in the algorithm.
 
 Wednesday January 14th:
@@ -11,8 +12,10 @@ Wednesday January 14th:
 - Change of plans: I will calculate for each combination of faulty gates (the power set of all gates) whether a certain bug can be explained by that specific combination of bugs.
 
 Thursday January 15th:
+- I will not consider the power set anymore. As soon as a faulty gate can be held responsible for the wrong answer, it will be removed from the 'to test' list. The same with pairs of gates...
 - I assume that gates returning boolean values will still return boolean values if buggy. Gates returning int values will return the same int but negative if buggy. I will keep in mind that buggy input into a buggy gate, may return a non-buggy value.
 - I decided to split the borrower and zeroer gates, so they return only a single int.
 - To do: make the comparer react to buggy input (if comparer buggy and input buggy: output can be non buggy, if just one of them buggy: output will be buggy).
 - To do: what to do with zeroes (if we want to make them negative...).
 - It is easy to see whether a specific exercise 'should have been done incorrectly' if you suspect a specific bug: just throw it through the analyser with that specific bug activated.
+- Made some great progress on the analyse algorithm. It seems to be working correctly for some test cases. Now I will generalise it, so it can do analysis for multiple questions.
