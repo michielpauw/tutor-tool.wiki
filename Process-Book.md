@@ -19,3 +19,6 @@ Thursday January 15th:
 - To do: what to do with zeroes (if we want to make them negative...).
 - It is easy to see whether a specific exercise 'should have been done incorrectly' if you suspect a specific bug: just throw it through the analyser with that specific bug activated.
 - Made some great progress on the analyse algorithm. It seems to be working correctly for some test cases. Now I will generalise it, so it can do analysis for multiple questions.
+
+Friday January 16th:
+- 
