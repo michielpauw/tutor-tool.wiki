@@ -20,9 +20,6 @@ Thursday January 15th:
 - It is easy to see whether a specific exercise 'should have been done incorrectly' if you suspect a specific bug: just throw it through the analyser with that specific bug activated.
 - Made some great progress on the analyse algorithm. It seems to be working correctly for some test cases. Now I will generalise it, so it can do analysis for multiple questions.
 
-Friday January 16th:
-- 
-
 Monday January 19th:
 - The analysing works properly for subtraction!
 - Considering "don't repeat yourself" I've decided to make a FindBugs class, which is a parent to SubtractionAnalysis. As soon as I implement an AdditionAnalysis, I only need to create the addition algorithm. The finding bugs will be done by the FindBugs class. Only thing to keep in mind: give the amount of possible bugs as an argument to super.
