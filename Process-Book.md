@@ -22,3 +22,8 @@ Thursday January 15th:
 
 Friday January 16th:
 - 
+
+Monday January 19th:
+- The analysing works properly for subtraction!
+- Considering "don't repeat yourself" I've decided to make a FindBugs class, which is a parent to SubtractionAnalysis. As soon as I implement an AdditionAnalysis, I only need to create the addition algorithm. The finding bugs will be done by the FindBugs class. Only thing to keep in mind: give the amount of possible bugs as an argument to super.
+- Starting to work on my "analysis of multiple problems". This will be the responsibility of AnswerAnalysis.
