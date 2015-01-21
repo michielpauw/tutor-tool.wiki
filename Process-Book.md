@@ -24,3 +24,7 @@ Monday January 19th:
 - The analysing works properly for subtraction!
 - Considering "don't repeat yourself" I've decided to make a FindBugs class, which is a parent to SubtractionAnalysis. As soon as I implement an AdditionAnalysis, I only need to create the addition algorithm. The finding bugs will be done by the FindBugs class. Only thing to keep in mind: give the amount of possible bugs as an argument to super.
 - Starting to work on my "analysis of multiple problems". This will be the responsibility of AnswerAnalysis.
+
+Tuesday January 20th:
+- Decided to stop considering gates with two outputs as either half broken or completely broken per se. Each output can be broken and combinations of the two outputs can be broken, the same way combinations as other gates can be broken.
+- Harry helped me to write a nicer looking algorithm to decide which gates to probe. I will implement this tomorrow.
