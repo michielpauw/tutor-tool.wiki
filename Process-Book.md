@@ -27,4 +27,9 @@ Monday January 19th:
 
 Tuesday January 20th:
 - Decided to stop considering gates with two outputs as either half broken or completely broken per se. Each output can be broken and combinations of the two outputs can be broken, the same way combinations as other gates can be broken.
-- Harry helped me to write a nicer looking algorithm to decide which gates to probe. I will implement this tomorrow.
+- Harrie helped me to write a nicer looking algorithm to decide which gates to probe. I will implement this tomorrow.
+
+Wednesday January 21st:
+- Implemented the iteration algorithm. Code in FindBugs class looks much, much nicer.
+- Implementing the AnalyseAnswers class. Creating fitting texts for specific bugs, which can be displayed after a round of problems.
+- Started thinking about the GenerateProblems class. Don't have any pseudo code so far, but will start working on this tomorrow.
