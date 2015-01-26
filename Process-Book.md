@@ -33,3 +33,13 @@ Wednesday January 21st:
 - Implemented the iteration algorithm. Code in FindBugs class looks much, much nicer.
 - Implementing the AnalyseAnswers class. Creating fitting texts for specific bugs, which can be displayed after a round of problems.
 - Started thinking about the GenerateProblems class. Don't have any pseudo code so far, but will start working on this tomorrow.
+
+Thursday January 22nd:
+- Implemented a view which will show the analysis of the problems. I added a histogram to give a visual representation of the bugs that occurred.
+
+Friday January 23rd:
+- Started to implement the ProblemAnalysis: this will tell whether a specific problem can be used to test a hypothesis. After all, for some problems, if the user makes a specific bug, the answer will not be wrong. Therefore, one must ask solely the questions to which the answer will actually provide you with information.
+- An extra advantage of the ProblemAnalysis is the fact that you can create an a priori expectation of bugs that can be spotted. The absolute amount a bug can explain a faulty answer, is much less interesting than the ratio of a faulty answer being provided to the amount of times a bug can be held responsible for a faulty answer.
+
+Monday January 26th:
+- 
