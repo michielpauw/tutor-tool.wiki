@@ -42,4 +42,4 @@ Friday January 23rd:
 - An extra advantage of the ProblemAnalysis is the fact that you can create an a priori expectation of bugs that can be spotted. The absolute amount a bug can explain a faulty answer, is much less interesting than the ratio of a faulty answer being provided to the amount of times a bug can be held responsible for a faulty answer.
 
 Monday January 26th:
-- 
+- Not too much progress today. Wrote the code for creating specific problems to test bugs. Haven't tested it yet.
