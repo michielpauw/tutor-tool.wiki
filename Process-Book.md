@@ -48,3 +48,7 @@ Tuesday January 27th:
 - To do: Place all views in a dynamic layout.
 - Implemented and tested the problem generating algorithm.
 - Added an additional information view.
+
+Wednesday January 28th:
+- To do: fix bug when correct answers are added after one iteration.
+- To do: add extra information.
