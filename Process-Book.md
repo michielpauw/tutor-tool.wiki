@@ -43,3 +43,8 @@ Friday January 23rd:
 
 Monday January 26th:
 - Not too much progress today. Wrote the code for creating specific problems to test bugs. Haven't tested it yet.
+
+Tuesday January 27th:
+- To do: Place all views in a dynamic layout.
+- Implemented and tested the problem generating algorithm.
+- Added an additional information view.
