@@ -79,6 +79,13 @@ Ik ben bezig geweest om al mijn code op te schonen. Tevens heb ik alle views in 
 - Een extra view die aangeeft bij welke problemen een specifieke bug op is getreden.
 - Een korte omschrijving van een bug die ontstaan is en een korte mededeling hoe deze bugs eventueel verholpen kan worden.
 
+##Design beslissingen##
+Het grootste deel van de app speelt zich af in de ProblemActivity. Hiervandaan wordt alles aangestuurd wat relevant is. Feitelijk worden alle zelf geïmplementeerde Classes direct of indirect vanuit deze Activity aangeroepen. Ik heb besloten om geen aparte Activity te creëren voor het tonen van de bugs. Zodoende wordt minder de indruk gewekt dat na één ronde van vragen de gebruiker 'klaar' is met de app.
+
+Over het geheel is de modularisatie van de Classes logisch. Echter, omdat deze app nog geen implementatie van optellen, delen en vermenigvuldigen heeft, lijkt de hiërarchie in de BuggyHandler en SubtractionAlgorithm niet geheel logisch. Het idee is echter dat een, later te implementeren, AdditionAlgorithm vlekkeloos ook een child van BuggyHandler kan zijn. Een vergelijkbaar punt doet zich voor bij de ProblemAnalysis en AnswerAnalysis als children van Analysis. Op dit moment wordt de ProblemAnalysis nog niet ten volle gebruikt en daarom is de hiërarchie hier ook nog niet heel relevant.
+
+![](https://github.com/michielpauw/tutor-tool/blob/master/doc/class_overview.jpg)
+
 ####Classes####
 
 ######Activities######
