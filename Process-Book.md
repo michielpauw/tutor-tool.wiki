@@ -52,3 +52,11 @@ Tuesday January 27th:
 Wednesday January 28th:
 - To do: fix bug when correct answers are added after one iteration.
 - To do: add extra information.
+- Fixed all bugs. 
+- implemented more information about bugs, both in text form and by showing in which problems a specific bug occurred.
+
+Thursday January 29th:
+- Updated all comments.
+- Fixed all problems pointed out by code reviews.
+- To do: update Proposal / Design
+- To do: add Readme
