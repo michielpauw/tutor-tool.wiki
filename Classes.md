@@ -1,0 +1,21 @@
+- public class Analysis
+    - public Analysis(int manipulation_in, int[][] problems_in)
+    - public void setProblems(int[][] problems_in)
+    - protected void handleBugs(ArrayList<int[]> bugs, int problem)
+    - private boolean alreadyAdded(int[] bug)
+    - public float[] getRatio()
+    - public void setIndicesDecreasingRatio(float[] ratio)
+    - private int getIndex(int[] bug, ArrayList<int[]> bugList)
+    - public int[][] getSortedBugs()
+    - public int[] getOccurrencesSorted
+
+- public class AnswerAnalysis extends Analysis
+    - public AnswerAnalysis(int manipulation_in, int answer_amount, int[][] problems_in, Activity activityIn)
+    - public void clearAnswerList()
+    - public void enterAnswer(int[] answer)
+    - public void runAnalysis()
+    - public ArrayList<ArrayList<Integer>> getOccurrencesPerProblemSorted()
+    - public String[] getBugsString(int[][] bugs)
+    - private String getBugPartString(int bug)
+    - public String getSuggestionString(int bug)
+    - public String[] getSuggestionStrings()
