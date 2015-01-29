@@ -58,10 +58,12 @@ In week 2 ben ik voornamelijk bezig geweest met het implementeren van een geschi
 Het implementeren van de stappen voor aftrekken uit het artikel van John Self ging vrij gemakkelijk. Alleen het bepalen welke waarde een gate moet geven als deze buggy is, is lang een probleem gebleven en kan waarschijnlijk zelfs aan het einde van het project nog geoptimaliseerd worden. Een groot verschil met wat ik heb geïmplementeerd en het artikel van Self, is dat in mijn algoritme de gates die meer dan één output hebben, beschouwd worden als twee aparte gates.
 
 ####Week 3####
-In week 3 heb ik de analyse van meerdere problemen geïmplementeerd. Aan de hand van deze implementatie kan ik nu zien welke bugs vaak voorkomen. 
+In week 3 heb ik de analyse van meerdere problemen geïmplementeerd. Aan de hand van deze implementatie kan ik nu zien welke bugs vaak voorkomen. Aan de hand hiervan creëer ik een scherm waar eenvoudig wordt aangegeven welke bugs je nu precies gemaakt hebt: er verschijnt een histogram waarop duidelijk wordt in welke verhouding de bugs voorkomen met eronder een lijst die de bugs beschrijft.
 
 ####Week 4####
-
+In week 4 heb ik een uitgebreidere GenerateProblems Class geïmplementeerd. In plaats van willekeurige opdrachten, genereert deze Class nu ook problemen die specifiek gericht zijn om te testen of een gebruiker een bepaalde denkfout maakt. Hij kijkt naar hoe vaak een bug is voorgekomen in de vorige analyseronde(s). Naarmate deze in verhouding vaker voor komt, zal de kans groter zijn dat er een vraag gegenereerd wordt die deze bug test.
+Aanvankelijk was ik van plan om de analyse te verbeteren door voor elk probleem dat gegenereerd wordt, te bekijken welk bugs mogelijkerwijs voor een fout antwoord kunnen zorgen. Zodoende weet je niet alleen welke bugs vaak voor komen, maar vooral ook de verhouding tussen hoe vaak een bug gemaakt wordt en hoe vaak een bug überhaupt gemaakt kan worden. Uiteindelijk heb ik besloten dit niet te implementeren, aangezien het er niet naar uit zag dat het betrouwbaar zou werken aan het einde van de week.
+Ik ben bezig geweest om al mijn code op te schonen. Tevens heb ik alle views in aparte layouts geplaatst, zodat de applicatie op alle telefoons er goed uit zal zien. Tot slot heb ik een extra informatie tabje gecreëerd, waar men terecht komt als men het histogram weg schuift. Hier staan problemen waarin een specifieke bug voor kwam. De lijst met tekst waarin wordt verteld wat iemand fout doet, kan ook verschoven worden naar een aantal punten waar staat wat een mogelijke oplossing is voor het probleem.
 
 ##Framing the problem##
 
