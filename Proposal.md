@@ -58,20 +58,7 @@ De focus van het project zal liggen op de functionaliteit van de geïmplementeer
 ![](https://github.com/michielpauw/tutor-tool/blob/master/doc/prototypeRekenBijles.jpg)
 
 ######Te implementeren######
-- Basis MainActivity waar de gebruiker kan kiezen welke wiskunde behandeld wordt. Aanvankelijk alleen rekenen, later uitbreidbaar naar onderwerpen voor de middelbare school
-- Basis ProblemActivity waar de gebruiker een probleem te zien krijgt en waar hij een antwoord kan geven.
-- Class GenerateProblems om rekenproblemen te genereren. Deze Class zal ook in staat zijn om met input vanuit Diagnose specifieke rekenproblemen te creëren.
-- Class Analysis waar elke analyse van antwoorden uit gereguleerd wordt en waar alle bugs die gevonden zijn tijdens de analyse gesorteerd worden.
-    - Child Class ProblemAnalysis: verantwoordelijk voor het analyseren van de problemen. De volledige functionaliteit hiervoor is nog niet geïmplementeerd, maar het zal in de toekomst de analyse nauwkeuriger maken.
-    - Child Class AnswerAnalysis: hiervandaan worden de antwoorden geanalyseerd en worden String arrays gegenereerd die de voorgekomen bugs omschrijven.
-- Class BugHandler: deze Class is verantwoordelijk voor het creëren van een lijst waarmee zijn child classes weten welke poorten buggy zijn op een bepaald moment. Tevens voegt het bugs die een verklaring zijn voor een bepaald fout antwoord toe aan een lijst met mogelijke bugs.
-    - Child Class SubtractionAnalysis: deze Class doorloopt het algoritme voor aftrekken en bekijkt wat de uitkomsten zijn als bepaalde poorten buggy zijn.
-- Class IterationGates: deze Class levert de gates die in de volgende iteratie als buggy aangemerkt moeten worden. Deze Class wordt aangeroepen door BugHandler.
-- Class UICreator: creëert User Interface elementen die op meerdere momenten in de app getoond worden.
-    - Child Class MoreInfoUICreator: creëert User Interface elementen die worden getoond als alle problemen zijn opgelost.
-    - Child Class ProblemUICreator: creëert User Interface elementen die specifiek getoond worden op het moment dat er problemen opgelost moeten worden.
-- Class Utilities: een Class waarin handige tools staan die static aangeroepen kunnen worden door ander Classes. Deze Class bevat een numberBreaker die een getal opbreekt in een array van zijn losse nummers.
-- Class DrawView: een Class die de method onDraw van View override. Hierdoor kunnen plaatjes gegenereerd worden. In het geval van deze applicatie histogram balkjes en cirkels voor achter antwoorden.
+
 
 ##Framing the problem##
 
@@ -86,25 +73,21 @@ De focus van het project zal liggen op de functionaliteit van de geïmplementeer
 
 ######Activities######
 - MainActivity - hier kan de gebruiker kiezen welke vorm van rekenen behandeld wordt.
-- RekenActivity - hier zal de gebruiker (tien) rekenproblemen oplossen.
-- HypotheseActivity - hier zal de gebruiker informatie krijgen over de huidige hypothese. Een gebruiker kan meer informatie krijgen door op mogelijke fouten te drukken. Ook zal er een simpele grafiek te zien zijn met de waarschijnlijkheid van elke fout.
+- ProblemActivity - hier zal de gebruiker (tien) rekenproblemen oplossen. Tevens zal hier de analyse van de gegeven antwoorden getoond worden.
 
 ######Eigen Classes######
-- UICreator - een class die de volledige UI van een aantal activities genereert.
-    - void setDisplayMetrics()
-    - int getBlockAmount() - geeft het aantal losse nummers waaruit het langste getal bestaat
-    - int getDisplayWidth()
-    - int getDisplayHeight()
-    - void createProblemLayout() - creëert een RelativeLayout waar het probleem weergegeven wordt
-    - void createTextView(int amount, int first, int second) - creëert een TextView waar het probleem weergegeven wordt
-    - TextView createAnswerView(int amount, int position) - creëert een TextView dat aangepast wordt als er een antwoord ingevoerd wordt
-    - void addAnswerCircles(int amount) - creëert de cirkels die als achtergrond dienen voor de antwoordvakken. Normale cirkelvormige tekstvlakken zijn niet goed in te delen
-    - Button addNumberButton(int number) - deze method creëert de knoppen voor alle nummers onderaan in het scherm.
-    - Button createButton(String string, int x, int y, int width, int height) - creëert een knop met tekst op een bepaalde positie
-    - int blockAmount(int first, int second, int manipulation) - bepaalt de grootste hoeveelheid tekstvlakken die naast elkaar moeten, waar de uitlijning rekening mee kan houden
-    - int[] numberBreaker(int number) - geeft een array met alle losse nummers van een getal
-- AnalyzeAnswers - een class die de antwoorden uit RekenActivity analyseert.
-- GenerateProblems - een class die problemen genereert met een bepaalde bewerking. Na de eerste iteratie van de app zal deze problemen genereren om een hypothese te testen.
+- Class GenerateProblems om rekenproblemen te genereren. Deze Class zal ook in staat zijn om met input vanuit Diagnose specifieke rekenproblemen te creëren.
+- Class Analysis waar elke analyse van antwoorden uit gereguleerd wordt en waar alle bugs die gevonden zijn tijdens de analyse gesorteerd worden.
+    - Child Class ProblemAnalysis: verantwoordelijk voor het analyseren van de problemen. De volledige functionaliteit hiervoor is nog niet geïmplementeerd, maar het zal in de toekomst de analyse nauwkeuriger maken.
+    - Child Class AnswerAnalysis: hiervandaan worden de antwoorden geanalyseerd en worden String arrays gegenereerd die de voorgekomen bugs omschrijven.
+- Class BugHandler: deze Class is verantwoordelijk voor het creëren van een lijst waarmee zijn child classes weten welke poorten buggy zijn op een bepaald moment. Tevens voegt het bugs die een verklaring zijn voor een bepaald fout antwoord toe aan een lijst met mogelijke bugs.
+    - Child Class SubtractionAnalysis: deze Class doorloopt het algoritme voor aftrekken en bekijkt wat de uitkomsten zijn als bepaalde poorten buggy zijn.
+- Class IterationGates: deze Class levert de gates die in de volgende iteratie als buggy aangemerkt moeten worden. Deze Class wordt aangeroepen door BugHandler.
+- Class UICreator: creëert User Interface elementen die op meerdere momenten in de app getoond worden.
+    - Child Class MoreInfoUICreator: creëert User Interface elementen die worden getoond als alle problemen zijn opgelost.
+    - Child Class ProblemUICreator: creëert User Interface elementen die specifiek getoond worden op het moment dat er problemen opgelost moeten worden.
+- Class Utilities: een Class waarin handige tools staan die static aangeroepen kunnen worden door ander Classes. Deze Class bevat een numberBreaker die een getal opbreekt in een array van zijn losse nummers.
+- Class DrawView: een Class die de method onDraw van View override. Hierdoor kunnen plaatjes gegenereerd worden. In het geval van deze applicatie histogram balkjes en cirkels voor achter antwoorden.
 
 ######Built-in Classes######
 Dit zijn de classes die ik gebruik in de applicatie.
