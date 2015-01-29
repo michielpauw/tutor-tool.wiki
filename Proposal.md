@@ -47,6 +47,22 @@ Als uiteindelijk een denkfout met grote waarschijnlijkheid verantwoordelijk blij
 
 De focus van het project zal liggen op de functionaliteit van de geïmplementeerde algoritmes. Tevens zal ik een gebruiksvriendelijke interface genereren.
 
+##Voortgang##
+####Week 1####
+In week 1 ben ik voornamelijk bezig geweest met het creëren van een User Interface die getoond wordt tijdens het oplossen van problemen. Hierbij heb ik gekozen om een standaard Android input line achterwege te laten. Niet alleen ziet dit er niet mooi uit, maar mocht een leerling van rechts naar links rekenen, dan is tekst die van links naar rechts tevoorschijn komt onhandig. Daarom heb ik besloten dat de gebruiker op cirkelvormige knopjes kan drukken met getalletjes erop. Als een knopje ingedrukt is, dan kan de gebruiker op de rondjes klikken die bedoeld zijn voor de antwoorden. Hier komt dan het bijbehorende getal te staan.
+Voor het design van mijn applicatie heb ik gekozen om kleuren te gebruiken zoals gedefinieerd door Google's Material Design. De voornaamste kleuren in mijn applicatie zijn verschillende kleuren blauw en een lichte oranje kleur is de accentkleur.
+Ook heb ik een heel simpele generator van problemen geïmplementeerd. Vooralsnog genereert deze generator alleen puur willekeurige getallen.
+
+####Week 2####
+In week 2 ben ik voornamelijk bezig geweest met het implementeren van een geschikt algoritme om alle mogelijke bugs aan bod te laten komen. Het resultaat is dat ik nu itereer over alle mogelijke combinaties van gates en vervolgens maak ik deze 'buggy'. Als een gate voor komt in een configuratie die een fout antwoord kan verklaren, dan zal ik deze gaat voor de rest van dit probleem niet meer beschouwen. Uiteindelijk heeft Harrie mij geholpen om mijn algoritme te optimaliseren. 
+Het implementeren van de stappen voor aftrekken uit het artikel van John Self ging vrij gemakkelijk. Alleen het bepalen welke waarde een gate moet geven als deze buggy is, is lang een probleem gebleven en kan waarschijnlijk zelfs aan het einde van het project nog geoptimaliseerd worden. Een groot verschil met wat ik heb geïmplementeerd en het artikel van Self, is dat in mijn algoritme de gates die meer dan één output hebben, beschouwd worden als twee aparte gates.
+
+####Week 3####
+In week 3 heb ik de analyse van meerdere problemen geïmplementeerd. Aan de hand van deze implementatie kan ik nu zien welke bugs vaak voorkomen. 
+
+####Week 4####
+
+
 ##Framing the problem##
 
 ####Minimum Viable Product####
@@ -111,7 +127,3 @@ Dit zijn de classes die ik gebruik in de applicatie.
 
 ####Mockup sketch####
 ![](https://github.com/michielpauw/tutor-tool/blob/master/doc/mockup.png)
-
-####API's en frameworks####
-
-####Data sources####
