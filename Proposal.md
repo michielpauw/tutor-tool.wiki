@@ -47,12 +47,6 @@ Als uiteindelijk een denkfout met grote waarschijnlijkheid verantwoordelijk blij
 
 De focus van het project zal liggen op de functionaliteit van de geïmplementeerde algoritmes. Tevens zal ik een gebruiksvriendelijke interface genereren.
 
-####MVP####
-- Een applicatie die in staat is om specifieke rekenproblemen te genereren met verschillende moeilijkheidsgraden, waarop de gebruiker antwoord kan geven. Het programma controleert of het antwoord juist is.
-- Het implementeren van een gedetailleerd Norm Model van aftrekken.
-- Een algoritme dat in staat is om aan de hand van foute antwoorden te analyseren waar mogelijkerwijs (basis) denkfouten worden gemaakt door de gebruiker. Aan de hand hiervan zullen mogelijke diagnosen opgesteld worden in de vorm van verzamelingen van onderdelen die mogelijkerwijs niet goed werken. Dit algoritme zal nog niet elke denkfout herkennen.
-- Het genereren van specifieke rekenproblemen die de hypothese kunnen bevestigen of verwerpen.
-
 ##Framing the problem##
 
 ####Minimum Viable Product####
@@ -62,6 +56,11 @@ De focus van het project zal liggen op de functionaliteit van de geïmplementeer
 - Een Activity waarin getoond wordt wat de leerling met welke waarschijnlijkheid fout doet. Hier kan ook gezien worden uit welke antwoorden op welke vragen deze analyse voortkomt.
 - Het genereren van specifieke rekenproblemen die de hypothese kunnen bevestigen of verwerpen.
 
+####Nice To Have (and implemented)####
+- Een histogram zodat de verhouding tussen de mogelijke bugs meteen visueel zichtbaar is.
+- Een extra view die aangeeft bij welke problemen een specifieke bug op is getreden.
+- Een korte omschrijving van een bug die ontstaan is en een korte mededeling hoe deze bugs eventueel verholpen kan worden.
+
 ####Classes####
 
 ######Activities######
@@ -69,6 +68,7 @@ De focus van het project zal liggen op de functionaliteit van de geïmplementeer
 - ProblemActivity - hier zal de gebruiker (tien) rekenproblemen oplossen. Tevens zal hier de analyse van de gegeven antwoorden getoond worden.
 
 ######Eigen Classes######
+Voor een gedetailleerder overzicht van de methods per Class, heb ik een aparte Wiki ingericht. Hier enkel een korte omschrijving van elke Class die ik geïmplementeerd heb.
 - Class GenerateProblems om rekenproblemen te genereren. Deze Class zal ook in staat zijn om met input vanuit Diagnose specifieke rekenproblemen te creëren.
 - Class Analysis waar elke analyse van antwoorden uit gereguleerd wordt en waar alle bugs die gevonden zijn tijdens de analyse gesorteerd worden.
     - Child Class ProblemAnalysis: verantwoordelijk voor het analyseren van de problemen. De volledige functionaliteit hiervoor is nog niet geïmplementeerd, maar het zal in de toekomst de analyse nauwkeuriger maken.
