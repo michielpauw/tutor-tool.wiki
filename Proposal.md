@@ -13,7 +13,7 @@ tutor-tool
 - Gemaakt voor: basisschoolleerlingen
 
 ####Opmerking####
-Aangezien deze applicatie primair gericht is op Nederlandse basisschoolleerlingen heb ik besloten de volledige Wiki in het Nederlands te schrijven. De code zal in het Engels geschreven worden, maar de taal in de applicatie zal Nederlands zijn (al zal er niet heel veel tekst in voorkomen).
+Aangezien deze applicatie primair gericht is op Nederlandse basisschoolleerlingen heb ik besloten de ReadMe en dit design in het Nederlands te schrijven. De code zal in het Engels geschreven worden, maar de taal in de applicatie zal Nederlands zijn (al zal er niet heel veel tekst in voorkomen).
 
 ####Samenvatting####
 Het doel van deze applicatie is diagnosticeren van denkfouten bij leerlingen die problemen hebben met rekenen. De applicatie zal rekenproblemen genereren die een leerling moet beantwoorden. Deze antwoorden zullen geanalyseerd worden om te achterhalen in welke stappen van het rekenproces mogelijkerwijs fouten worden gemaakt. De hypothese die hieruit voort komt zal getest worden met nieuwe, specifieke vragen.
@@ -33,23 +33,23 @@ Deze (waarschijnlijk onvolledige) methode van optellen geeft al een idee dat er 
 Er zijn echter grote problemen met de implementatie van deze methode. Het aantal mogelijke fouten dat gemaakt kan worden bij het gehele proces van optellen is enorm. Daarom is het bijhouden van een lijst met bugs (en de antwoorden die door deze bugs gegenereerd zouden worden) niet efficiënt. Dit kan misschien werken voor alleen optellen, maar zodra iemand in een som moet optellen en vermenigvuldigen, wordt het praktisch onmogelijk om alle foute antwoorden bij te houden. Daarom is er een systeem nodig dat veel meer focust op de mogelijke fouten die gemaakt worden in de losse stappen van het algoritme dat gevolgd wordt bij optellen.
 
 ####Doel van het project####
-Het doel van het project is om een prototype Android applicatie te maken die een diagnose kan doen van waar een basisschoolleerling fouten maakt bij het rekenen. Aanvankelijk zal de applicatie in staat zijn om rekenproblemen op basisschoolniveau te genereren in verschillende categorieën (optellen en aftrekken om mee te beginnen, delen, vermenigvuldigen, combinaties van deze manipulaties in een later stadium) en van verschillende moeilijkheidsgraden. De gebruiker krijgt dan de mogelijkheid om een antwoord te geven op deze vragen.
+Het doel van het project is om een prototype Android applicatie te maken die een diagnose kan doen van waar een basisschoolleerling fouten maakt bij het rekenen. Aanvankelijk zal de applicatie in staat zijn om rekenproblemen op basisschoolniveau te genereren in verschillende categorieën (aftrekken om mee te beginnen, optellen, delen, vermenigvuldigen, combinaties van deze manipulaties in een later stadium). De gebruiker krijgt dan de mogelijkheid om een antwoord te geven op deze vragen.
 
 Als het voorgaande goed functioneert zal de applicatie uitgebreid worden met een dieper analysesysteem. Aan de hand van een aantal (tien) vragen zal de applicatie een idee krijgen waar de leerling moeite mee heeft. Het zal dit doen aan de hand van "Cognitive Diagnosis with a norm model", zoals beschreven in Model-based cognitive diagnosis van John Self (User Modeling and User-Adapted Interaction 3: 89-106, 1993). Hieronder staat een diagram van Technical Diagnosis: een systeem om erachter te komen waarom, bijvoorbeeld, een elektrisch circuit niet goed functioneert. Het idee hierachter is dat je alleen de onderdelen vervangt die niet goed lijken te werken, om vervolgens opnieuw te testen of het systeem goed werkt. Self bedacht dat dit diagram mogelijkerwijs ook op leerlingen toegepast zou kunnen worden. In het diagram dient dan het 'device' vervangen te worden door de 'leerling'. De 'input' en 'output' worden respectievelijk 'vragen' en 'antwoorden'. De 'blueprint' wordt een 'norm model'. En tot slot zal er bij een leerling geen eenduidige betekenis kunnen worden gegeven aan 'repair'. Hier kom ik ook later op terug.
 
 ![](https://github.com/michielpauw/tutor-tool/blob/master/doc/Cognitive%20Diagnosis.jpg)
 
-Het norm model is feitelijk het algoritme dat de leerling geacht wordt te doorlopen om tot een goed antwoord te komen. Dit algoritme is in het geval van rekenen meestal niet eenduidig, maar dat is geen (groot) probleem. Als we dit norm model implementeren als de juiste methode (het Component Connection Model (CCM)), hoeven we niet meer alle mogelijke denkfouten die kunnen optreden bij optellen of aftrekken in een keer te beschouwen. Nu is het mogelijk om te vragen: de leerling heeft op die vraag X als (fout) antwoord te geven. Is dat mogelijkerwijs te verklaren door een fout in die denkstap? Als dat het geval is, dan zal die stap opgenomen worden in een verzameling van mogelijke denkfouten. Nadat alle vragen beantwoord zijn, zal de applicatie inventariseren welke denkstap het vaakst mogelijkerwijs fout is gegaan. Hierna zullen vragen gesteld worden aan de leerling waarin deze denkfout zich zou manifesteren ('probe point' in het diagram). Mocht de leerling het op vergelijkbare wijze fout doen, dan is er een grote kans dat de hypothese juist was. Zo niet, dan zal de applicatie hetzelfde doen met stappen die minder vaak tot de mogelijke denkfouten behoorden.
+Het norm model is feitelijk het algoritme dat de leerling geacht wordt te doorlopen om tot een goed antwoord te komen. Dit algoritme is in het geval van rekenen meestal niet eenduidig, maar dat is geen (groot) probleem. Als we dit norm model implementeren als de juiste methode (het Component Connection Model (CCM)), hoeven we niet meer alle mogelijke denkfouten die kunnen optreden bij optellen of aftrekken in een keer te beschouwen. Nu is het mogelijk om te vragen: de leerling heeft op die vraag X als (fout) antwoord te geven. Is dat mogelijkerwijs te verklaren door een fout in die denkstap? Als dat het geval is, dan zal die stap opgenomen worden in een verzameling van mogelijke denkfouten (bugs). Nadat alle vragen beantwoord zijn, zal de applicatie inventariseren welke denkstap het vaakst mogelijkerwijs fout is gegaan. Er zullen vervolgens nieuwe vragen gegenereerd worden waarbij de kans op problemen die veel voorkomende bugs testen groter is, dan problemen die minder vaak voorkomende bugs testen.
 
 Een belangrijk punt om hierbij in gedachte te houden, is het feit dat er bij leerlingen nooit sprake zal zijn van absolute zekerheid dat een bepaalde denkfout verantwoordelijk is voor een fout antwoord. Een leerling kan immers 'per ongeluk' iets fout, of juist goed doen. Daarom zal alleen "naar waarschijnlijkheid" een denkfout aan te wijzen zijn.
 
 Als uiteindelijk een denkfout met grote waarschijnlijkheid verantwoordelijk blijkt voor foute antwoorden komt de repair stap. Dit zal niet de prioriteit worden tijdens dit project, aangezien de focus op de diagnose ligt. Niettemin zal de applicatie aangeven bij welke stap er waarschijnlijk iets fout gaat. Het overbrengen van deze kennis en het corrigeren van deze fout is iets waarbij je tegen didactische uitdagingen aan loopt.
 
-De focus van het project zal liggen op de functionaliteit van de geïmplementeerde algoritmes. Het uiterlijk van de applicatie is voor dit project van ondergeschikt belang, al zal de applicatie wel gebruiksvriendelijk zijn. De taal van de applicatie is Nederlands.
+De focus van het project zal liggen op de functionaliteit van de geïmplementeerde algoritmes. Tevens zal ik een gebruiksvriendelijke interface genereren.
 
 ####MVP####
 - Een applicatie die in staat is om specifieke rekenproblemen te genereren met verschillende moeilijkheidsgraden, waarop de gebruiker antwoord kan geven. Het programma controleert of het antwoord juist is.
-- Het implementeren van een gedetailleerd Norm Model van optellen en aftrekken.
+- Het implementeren van een gedetailleerd Norm Model van aftrekken.
 - Een algoritme dat in staat is om aan de hand van foute antwoorden te analyseren waar mogelijkerwijs (basis) denkfouten worden gemaakt door de gebruiker. Aan de hand hiervan zullen mogelijke diagnosen opgesteld worden in de vorm van verzamelingen van onderdelen die mogelijkerwijs niet goed werken. Dit algoritme zal nog niet elke denkfout herkennen.
 - Het genereren van specifieke rekenproblemen die de hypothese kunnen bevestigen of verwerpen.
 
@@ -59,12 +59,19 @@ De focus van het project zal liggen op de functionaliteit van de geïmplementeer
 
 ######Te implementeren######
 - Basis MainActivity waar de gebruiker kan kiezen welke wiskunde behandeld wordt. Aanvankelijk alleen rekenen, later uitbreidbaar naar onderwerpen voor de middelbare school
-- Basis Activity waar de gebruiker een probleem te zien krijgt en waar hij een antwoord kan geven.
-- Class GenerateProblems om rekenproblemen te genereren, inclusief juiste antwoorden. Deze Class zal ook in staat zijn om met input vanuit Diagnose specifieke rekenproblemen te creëren.
-- Class ComponentConnectionModel waar algoritmes voor optellen en aftrekken uitgewerkt zijn, inclusief de mogelijkheid om bepaalde stappen "defect" te maken.
-- Class Diagnose waarin antwoorden van de leerling geanalyseerd worden aan de hand van het ComponentConnectionModel.
-- FoundItActivity waarin een bug, indien gevonden, gedeeld wordt met de gebruiker.
-
+- Basis ProblemActivity waar de gebruiker een probleem te zien krijgt en waar hij een antwoord kan geven.
+- Class GenerateProblems om rekenproblemen te genereren. Deze Class zal ook in staat zijn om met input vanuit Diagnose specifieke rekenproblemen te creëren.
+- Class Analysis waar elke analyse van antwoorden uit gereguleerd wordt en waar alle bugs die gevonden zijn tijdens de analyse gesorteerd worden.
+    - Child Class ProblemAnalysis: verantwoordelijk voor het analyseren van de problemen. De volledige functionaliteit hiervoor is nog niet geïmplementeerd, maar het zal in de toekomst de analyse nauwkeuriger maken.
+    - Child Class AnswerAnalysis: hiervandaan worden de antwoorden geanalyseerd en worden String arrays gegenereerd die de voorgekomen bugs omschrijven.
+- Class BugHandler: deze Class is verantwoordelijk voor het creëren van een lijst waarmee zijn child classes weten welke poorten buggy zijn op een bepaald moment. Tevens voegt het bugs die een verklaring zijn voor een bepaald fout antwoord toe aan een lijst met mogelijke bugs.
+    - Child Class SubtractionAnalysis: deze Class doorloopt het algoritme voor aftrekken en bekijkt wat de uitkomsten zijn als bepaalde poorten buggy zijn.
+- Class IterationGates: deze Class levert de gates die in de volgende iteratie als buggy aangemerkt moeten worden. Deze Class wordt aangeroepen door BugHandler.
+- Class UICreator: creëert User Interface elementen die op meerdere momenten in de app getoond worden.
+    - Child Class MoreInfoUICreator: creëert User Interface elementen die worden getoond als alle problemen zijn opgelost.
+    - Child Class ProblemUICreator: creëert User Interface elementen die specifiek getoond worden op het moment dat er problemen opgelost moeten worden.
+- Class Utilities: een Class waarin handige tools staan die static aangeroepen kunnen worden door ander Classes. Deze Class bevat een numberBreaker die een getal opbreekt in een array van zijn losse nummers.
+- Class DrawView: een Class die de method onDraw van View override. Hierdoor kunnen plaatjes gegenereerd worden. In het geval van deze applicatie histogram balkjes en cirkels voor achter antwoorden.
 
 ##Framing the problem##
 
