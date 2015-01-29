@@ -53,13 +53,6 @@ De focus van het project zal liggen op de functionaliteit van de geïmplementeer
 - Een algoritme dat in staat is om aan de hand van foute antwoorden te analyseren waar mogelijkerwijs (basis) denkfouten worden gemaakt door de gebruiker. Aan de hand hiervan zullen mogelijke diagnosen opgesteld worden in de vorm van verzamelingen van onderdelen die mogelijkerwijs niet goed werken. Dit algoritme zal nog niet elke denkfout herkennen.
 - Het genereren van specifieke rekenproblemen die de hypothese kunnen bevestigen of verwerpen.
 
-####Decomposing the problem####
-######Een prototype######
-![](https://github.com/michielpauw/tutor-tool/blob/master/doc/prototypeRekenBijles.jpg)
-
-######Te implementeren######
-
-
 ##Framing the problem##
 
 ####Minimum Viable Product####
